@@ -30,6 +30,8 @@ app.post('/api/connect/:platform', async (c) => {
   return c.json(userInfo);
 });
 
-showRoutes(app);
+if (import.meta.env.DEV) {
+  showRoutes(app);
+}
 
 export default app;
