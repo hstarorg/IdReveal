@@ -24,8 +24,8 @@ app.post('/api/connect/:platform', async (c) => {
   const platform = c.req.param('platform') as PlatformValues;
   requireValidPlatform(platform);
 
-  const body = await c.req.json();
-  const userInfo = await getUserInfo(c.env, platform, body.code as string);
+  const body = await c.req.json<{ code: string }>();
+  const userInfo = await getUserInfo(c.env, platform, body.code);
 
   return c.json(userInfo);
 });

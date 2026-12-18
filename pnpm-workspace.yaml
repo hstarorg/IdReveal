@@ -4,3 +4,5 @@ allowBuilds:
   msw: false
   sharp: false
   workerd: true
+minimumReleaseAgeExclude:
+  - '@cloudflare/vite-plugin@1.72.3'

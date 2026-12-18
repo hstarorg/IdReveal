@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 export type PlatformName = 'google' | 'x' | 'telegram' | 'discord';
 
@@ -21,8 +21,12 @@ export function useOAuthInfo(platformName: PlatformName) {
     userData: null,
   });
 
-  const channel = useMemo(() => {
-    return new BroadcastChannel('id-reveal:oauth-callback');
+  const channelRef = useRef<BroadcastChannel | null>(null);
+
+  useEffect(() => {
+    return () => {
+      channelRef.current?.close();
+    };
   }, []);
 
   const connect = async () => {
@@ -41,42 +45,6 @@ export function useOAuthInfo(platformName: PlatformName) {
       const left = window.screenX + (window.outerWidth - width) / 2;
       const top = window.screenY + (window.outerHeight - height) / 2;
       window.open(authorizeUrl, `${platformName}Auth`, `width=${width},height=${height},left=${left},top=${top}`);
-
-      const handleMessageChannelMessage = async (event: MessageEvent) => {
-        const { type, payload } = event.data || {};
-        if (payload?.platform !== platformName) {
-          console.warn(`Received message for platform ${payload?.platform}, expected ${platformName}, ignoring.`);
-          return;
-        }
-        try {
-          if (type === 'auth_success') {
-            // 获取用户数据
-            const response = await fetch(`/api/connect/${platformName}`, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ code: payload?.code }),
-            });
-            if (!response.ok) {
-              const errorText = await response.text();
-              throw new Error(errorText || `Request failed with status ${response.status}`);
-            }
-            const userData = await response.json();
-            setOAuthState({
-              isLoading: false,
-              error: null,
-              userData,
-            });
-          }
-        } catch (error) {
-          setOAuthState({
-            isLoading: false,
-            error: error instanceof Error ? error.message : 'Connect failed',
-            userData: null,
-          });
-        } finally {
-          channel.onmessage = null;
-        }
-      };
 
       // 监听消息
       const handlePostMessage = async (event: MessageEvent) => {
@@ -101,7 +69,50 @@ export function useOAuthInfo(platformName: PlatformName) {
         window.addEventListener('message', handlePostMessage);
       } else {
         // 其他平台使用 BroadcastChannel
-        channel.onmessage = handleMessageChannelMessage;
+        channelRef.current?.close();
+        const channel = new BroadcastChannel('id-reveal:oauth-callback');
+        channelRef.current = channel;
+
+        const handleMessageChannelMessage = async (event: MessageEvent) => {
+          const { type, payload } = event.data || {};
+          if (payload?.platform !== platformName) {
+            console.warn(`Received message for platform ${payload?.platform}, expected ${platformName}, ignoring.`);
+            return;
+          }
+          try {
+            if (type === 'auth_success') {
+              // 获取用户数据
+              const response = await fetch(`/api/connect/${platformName}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ code: payload?.code }),
+              });
+              if (!response.ok) {
+                const errorText = await response.text();
+                throw new Error(errorText || `Request failed with status ${response.status}`);
+              }
+              const userData = await response.json();
+              setOAuthState({
+                isLoading: false,
+                error: null,
+                userData,
+              });
+            }
+          } catch (error) {
+            setOAuthState({
+              isLoading: false,
+              error: error instanceof Error ? error.message : 'Connect failed',
+              userData: null,
+            });
+          } finally {
+            channel.close();
+            if (channelRef.current === channel) {
+              channelRef.current = null;
+            }
+          }
+        };
+
+        channel.addEventListener('message', handleMessageChannelMessage);
       }
     } catch (error) {
       setOAuthState({
