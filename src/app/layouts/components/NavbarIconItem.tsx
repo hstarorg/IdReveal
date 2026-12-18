@@ -8,23 +8,31 @@ export type NavbarIconItemProps = {
 };
 
 const triggerClassName =
-  'h-11 w-11 flex items-center justify-center cursor-pointer rounded-full hover:bg-gray-100 transition-colors';
+  'inline-flex size-9 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50';
 
 export function NavbarIconItem({ tooltip, href, ariaLabel, children }: PropsWithChildren<NavbarIconItemProps>) {
   return (
     <Tooltip>
-      <TooltipTrigger asChild>
-        {href ? (
-          <a href={href} target="_blank" rel="noopener noreferrer" aria-label={ariaLabel} className={triggerClassName}>
-            {children}
-          </a>
-        ) : (
-          <button type="button" aria-label={ariaLabel} className={triggerClassName}>
-            {children}
-          </button>
-        )}
+      <TooltipTrigger
+        render={
+          href ? (
+            <a
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={ariaLabel}
+              className={triggerClassName}
+            />
+          ) : (
+            <button type="button" aria-label={ariaLabel} className={triggerClassName} />
+          )
+        }
+      >
+        {children}
       </TooltipTrigger>
-      <TooltipContent>{tooltip}</TooltipContent>
+      <TooltipContent side="bottom" sideOffset={8}>
+        {tooltip}
+      </TooltipContent>
     </Tooltip>
   );
 }

@@ -33,7 +33,7 @@ export default defineConfig({
                 },
                 {
                   name: 'ui-vendor',
-                  test: /node_modules[\\/]@radix-ui/,
+                  test: /node_modules[\\/]@base-ui/,
                   priority: 10,
                 },
               ],
