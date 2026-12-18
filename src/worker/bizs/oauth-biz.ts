@@ -22,10 +22,10 @@ function getOAuthProvider(platform: PlatformValues, env: Env) {
     const [clientId, clientSecret, redirectUri] = env.Google_OAuth?.split('|') || [];
     return new GoogleProvider({ clientId, clientSecret, redirectUri });
   } else if (platform === Platform.X) {
-    const [clientId, clientSecret, redirectUri] = env.X_OAuth.split('|') || [];
+    const [clientId, clientSecret, redirectUri] = env.X_OAuth?.split('|') || [];
     return new XProvider({ clientId, clientSecret, redirectUri, state: Date.now().toString() });
   } else if (platform === Platform.Discord) {
-    const [clientId, clientSecret, redirectUri] = env.Discord_OAuth.split('|') || [];
+    const [clientId, clientSecret, redirectUri] = env.Discord_OAuth?.split('|') || [];
     return new DiscordProvider({ clientId, clientSecret, redirectUri });
   }
   throw new HTTPException(400, { message: 'Unsupported platform' });

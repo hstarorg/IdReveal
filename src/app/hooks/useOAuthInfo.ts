@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 
-export type PlatformName = 'google' | 'twitter' | 'telegram' | 'discord';
+export type PlatformName = 'google' | 'x' | 'telegram' | 'discord';
 
 type PlatformUserInfo = {
   id: string;
@@ -44,25 +44,38 @@ export function useOAuthInfo(platformName: PlatformName) {
 
       const handleMessageChannelMessage = async (event: MessageEvent) => {
         const { type, payload } = event.data || {};
-        if (payload.platform !== platformName) {
-          console.warn(`Received message for platform ${payload.platform}, expected ${platformName}, ignoring.`);
+        if (payload?.platform !== platformName) {
+          console.warn(`Received message for platform ${payload?.platform}, expected ${platformName}, ignoring.`);
           return;
         }
-        if (type === 'auth_success') {
-          // 获取用户数据
-          const response = await fetch(`/api/connect/${platformName}`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ code: payload?.code }),
-          });
-          const userData = await response.json();
+        try {
+          if (type === 'auth_success') {
+            // 获取用户数据
+            const response = await fetch(`/api/connect/${platformName}`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ code: payload?.code }),
+            });
+            if (!response.ok) {
+              const errorText = await response.text();
+              throw new Error(errorText || `Request failed with status ${response.status}`);
+            }
+            const userData = await response.json();
+            setOAuthState({
+              isLoading: false,
+              error: null,
+              userData,
+            });
+          }
+        } catch (error) {
           setOAuthState({
             isLoading: false,
-            error: null,
-            userData,
+            error: error instanceof Error ? error.message : 'Connect failed',
+            userData: null,
           });
+        } finally {
+          channel.onmessage = null;
         }
-        channel.close();
       };
 
       // 监听消息

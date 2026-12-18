@@ -29,6 +29,33 @@ export class XProvider implements IOAuthProvider {
     return `https://x.com/i/oauth2/authorize?${parsedOptions}`;
   }
 
+  private async parseJsonResponse<T>(res: Response): Promise<T | XErrorResponse> {
+    const text = await res.text();
+    try {
+      return JSON.parse(text) as T | XErrorResponse;
+    } catch {
+      return {
+        title: res.statusText || 'Unexpected response',
+        detail: text || `HTTP ${res.status}`,
+        status: res.status,
+      };
+    }
+  }
+
+  private extractErrorMessage(response: XErrorResponse, status: number): string {
+    const detail =
+      response.error_description ||
+      response.detail ||
+      response.errors
+        ?.map((item) => item.message)
+        .filter(Boolean)
+        .join('; ') ||
+      response.title ||
+      response.error;
+
+    return detail ? `X API error (${status}): ${detail}` : `X API error (${status}): ${JSON.stringify(response)}`;
+  }
+
   async getAccessToken(code: string): Promise<GetAccessTokenOutput> {
     const parsedOptions = toQueryParams({
       code,
@@ -42,19 +69,23 @@ export class XProvider implements IOAuthProvider {
       `${encodeURIComponent(this.options.clientId)}:${encodeURIComponent(this.options.clientSecret)}`,
     );
 
-    const response = (await fetch(`https://api.x.com/2/oauth2/token?${parsedOptions}`, {
+    const res = await fetch('https://api.x.com/2/oauth2/token', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/x-www-form-urlencoded',
         Authorization: `Basic ${authToken}`,
       },
-    }).then((res) => res.json())) as XTokenResponse | XErrorResponse;
+      body: parsedOptions,
+    });
+    const response = await this.parseJsonResponse<XTokenResponse>(res);
 
-    if ('error' in response) {
-      throw new HTTPException(400, { message: response.error_description });
+    if (!res.ok || 'error' in response || !('access_token' in response) || !response.access_token) {
+      const message = this.extractErrorMessage(response as XErrorResponse, res.status);
+      console.error('[XProvider.getAccessToken]', res.status, response);
+      throw new HTTPException(400, { message });
     }
 
-    const result = response as XTokenResponse;
+    const result = response;
 
     return {
       accessToken: result.access_token,
@@ -87,17 +118,20 @@ export class XProvider implements IOAuthProvider {
       ] as XFields[],
     });
 
-    const response = (await fetch(`https://api.x.com/2/users/me?${parsedOptions}`, {
+    const res = await fetch(`https://api.x.com/2/users/me?${parsedOptions}`, {
       headers: {
         authorization: `Bearer ${accessToken}`,
       },
-    }).then((res) => res.json())) as XMeResponse | XErrorResponse;
+    });
+    const response = await this.parseJsonResponse<XMeResponse>(res);
 
-    if ('error_description' in response) {
-      throw new HTTPException(400, { message: response.error_description });
+    if (!res.ok || !('data' in response) || !response.data?.id) {
+      const message = this.extractErrorMessage(response as XErrorResponse, res.status);
+      console.error('[XProvider.getUserInfo]', res.status, response);
+      throw new HTTPException(400, { message });
     }
 
-    const result = response as XMeResponse;
+    const result = response;
     return {
       id: result.data.id,
       username: result.data.username,

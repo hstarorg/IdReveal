@@ -59,7 +59,9 @@ Each variable uses a pipe-delimited (`|`) 3-part format: `<clientId>|<clientSecr
 | `X_OAuth` | `<clientId>\|<clientSecret>\|<redirectUri>` | `http://localhost:5173/oauth-callback/x` |
 | `Discord_OAuth` | `<clientId>\|<clientSecret>\|<redirectUri>` | `http://localhost:5173/oauth-callback/discord` |
 
-> Note: Telegram login does not require a Worker environment variable.
+> Notes:
+> - For X OAuth, make sure your app is attached to a Project with Pay-per-use API access enabled in the X Developer Console.
+> - Telegram login does not require a Worker environment variable.
 
 After updating `.dev.vars`, regenerate the Cloudflare Worker types if needed:
 

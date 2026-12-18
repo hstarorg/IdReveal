@@ -37,8 +37,13 @@ export type XFields =
   | 'withheld';
 
 export type XErrorResponse = {
-  error: string;
-  error_description: string;
+  error?: string;
+  error_description?: string;
+  title?: string;
+  detail?: string;
+  status?: number;
+  type?: string;
+  errors?: Array<{ message?: string; [key: string]: unknown }>;
 };
 
 export type XTokenResponse = {
