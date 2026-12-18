@@ -43,25 +43,47 @@ Install dependencies:
 pnpm i
 ```
 
+### Environment Variables
+
+Copy `.dev.vars.example` to `.dev.vars` and fill in your OAuth app credentials:
+
+```bash
+cp .dev.vars.example .dev.vars
+```
+
+Each variable uses a pipe-delimited (`|`) 3-part format: `<clientId>|<clientSecret>|<redirectUri>`:
+
+| Variable | Format | Local Callback URL |
+| --- | --- | --- |
+| `Google_OAuth` | `<clientId>\|<clientSecret>\|<redirectUri>` | `http://localhost:5173/oauth-callback/google` |
+| `X_OAuth` | `<clientId>\|<clientSecret>\|<redirectUri>` | `http://localhost:5173/oauth-callback/x` |
+| `Discord_OAuth` | `<clientId>\|<clientSecret>\|<redirectUri>` | `http://localhost:5173/oauth-callback/discord` |
+
+> Note: Telegram login does not require a Worker environment variable.
+
+After updating `.dev.vars`, regenerate the Cloudflare Worker types if needed:
+
+```bash
+pnpm cf-typegen
+```
+
 Start the development server with:
 
 ```bash
 pnpm dev
 ```
 
-Local envs
-
-```bash
-# Set local dev vars, filepath .dev.vars
-Google_OAuth=xxx
-
-# Generate types
-pnpm cf-typegen
-```
-
 Your application will be available at [http://localhost:5173](http://localhost:5173).
 
 ## Production
+
+Configure the same OAuth variables as Cloudflare Workers Secrets (using your production domain for `<redirectUri>`):
+
+```bash
+pnpm wrangler secret put Google_OAuth
+pnpm wrangler secret put X_OAuth
+pnpm wrangler secret put Discord_OAuth
+```
 
 Build your project for production:
 
