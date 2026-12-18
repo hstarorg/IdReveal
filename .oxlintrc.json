@@ -14,5 +14,5 @@
     "react/only-export-components": ["warn", { "allowConstantExport": true }],
     "typescript/no-explicit-any": "off"
   },
-  "ignorePatterns": ["dist", "worker-configuration.d.ts", "src/app/components/ui/**"]
+  "ignorePatterns": ["dist", ".cloudflare", "src/app/components/ui/**"]
 }

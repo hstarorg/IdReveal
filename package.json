@@ -34,26 +34,26 @@
     "tailwind-merge": "^3.7.3"
   },
   "devDependencies": {
-    "@cloudflare/vite-plugin": "^1.72.3",
+    "@cloudflare/vite-plugin": "^2.2.0",
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^24.19.5",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
+    "cf": "^1.1.0",
     "oxfmt": "^0.83.0",
     "oxlint": "^1.98.0",
     "shadcn": "^4.24.1",
     "tailwindcss": "^4.3.5",
     "tw-animate-css": "^1.5.0",
     "typescript": "^7.1.2",
-    "vite": "^8.4.4",
-    "wrangler": "^4.175.0"
+    "vite": "^8.4.4"
   },
   "scripts": {
-    "build": "tsc -b && vite build",
-    "cf-typegen": "wrangler types",
-    "check": "tsc && vite build && wrangler deploy --dry-run",
-    "deploy": "wrangler deploy",
+    "build": "cf workers types && tsc -b && vite build",
+    "cf-typegen": "cf workers types",
+    "check": "pnpm build && cf deploy --dry-run --prebuilt",
+    "deploy": "cf deploy",
     "dev": "vite",
     "format": "oxfmt",
     "format:check": "oxfmt --check",

@@ -80,12 +80,12 @@ Your application will be available at [http://localhost:5174](http://localhost:5
 
 ## Production
 
-Configure the same OAuth variables as Cloudflare Workers Secrets (using your production domain for `<redirectUri>`):
+Configure the OAuth secrets declared in `cloudflare.config.ts` (using your production domain for `<redirectUri>`):
 
 ```bash
-pnpm wrangler secret put Google_OAuth
-pnpm wrangler secret put X_OAuth
-pnpm wrangler secret put Discord_OAuth
+pnpm exec cf workers secrets update Google_OAuth --text "<clientId>|<clientSecret>|<redirectUri>"
+pnpm exec cf workers secrets update X_OAuth --text "<clientId>|<clientSecret>|<redirectUri>"
+pnpm exec cf workers secrets update Discord_OAuth --text "<clientId>|<clientSecret>|<redirectUri>"
 ```
 
 Build your project for production:
@@ -103,7 +103,7 @@ pnpm preview
 Deploy your project to Cloudflare Workers:
 
 ```bash
-pnpm build && pnpm run deploy
+pnpm run deploy
 ```
 
 ## Resources

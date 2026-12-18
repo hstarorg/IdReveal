@@ -6,5 +6,5 @@
   "useTabs": false,
   "printWidth": 120,
   "sortPackageJson": false,
-  "ignorePatterns": ["worker-configuration.d.ts", "pnpm-lock.yaml", "src/app/components/ui/**"]
+  "ignorePatterns": [".cloudflare", "pnpm-lock.yaml", "src/app/components/ui/**"]
 }

@@ -12,4 +12,5 @@
 - **Package manager**: `pnpm` (`packageManager` pinned in `package.json`). Do not introduce `package-lock.json`.
 - **Lint & Format**: `pnpm lint` (`oxlint`) and `pnpm format` / `pnpm format:check` (`oxfmt`).
 - **Dev server port**: `5174` (keep OAuth local callback URLs in `.dev.vars` aligned with `http://localhost:5174`).
-- **Secrets**: Never commit `.dev.vars`. Document variable structure in `.dev.vars.example`.
+- **Cloudflare CLI**: Uses `cf` (`cloudflare.config.ts`) and `@cloudflare/vite-plugin@2`. Run `pnpm cf-typegen` (`cf workers types`) to regenerate `.cloudflare/types/index.d.ts`.
+- **Secrets**: Never commit `.dev.vars`. Declare secret bindings in `cloudflare.config.ts` and document their format in `.dev.vars.example`.
