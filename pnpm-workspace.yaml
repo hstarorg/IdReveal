@@ -1,6 +1,6 @@
 allowBuilds:
-  '@tailwindcss/oxide': false
-  esbuild: false
+  '@tailwindcss/oxide': true
+  esbuild: true
   msw: false
   sharp: false
-  workerd: false
+  workerd: true

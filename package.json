@@ -67,5 +67,6 @@
     "preview": "npm run build && vite preview",
     "ui": "shadcn"
   },
-  "type": "module"
+  "type": "module",
+  "packageManager": "pnpm@12.5.1"
 }
