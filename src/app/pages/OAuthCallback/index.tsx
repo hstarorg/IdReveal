@@ -1,5 +1,5 @@
 import { useMounted } from '@/app/hooks/useMounted';
-import { useLocation, useParams } from 'react-router-dom';
+import { useLocation, useParams } from 'react-router';
 
 export function OAuthCallback() {
   const params = useParams();

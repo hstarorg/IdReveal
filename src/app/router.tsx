@@ -1,4 +1,4 @@
-import { createBrowserRouter, RouteObject } from 'react-router-dom';
+import { createBrowserRouter, type RouteObject } from 'react-router';
 import { MainLayout } from './layouts/MainLayout';
 
 import Home from './pages/Home';
