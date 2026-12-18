@@ -53,7 +53,7 @@
     "build": "cf workers types && tsc -b && vite build",
     "cf-typegen": "cf workers types",
     "check": "pnpm build && cf deploy --dry-run --prebuilt",
-    "deploy": "cf deploy",
+    "deploy": "cf deploy --force",
     "dev": "vite",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
