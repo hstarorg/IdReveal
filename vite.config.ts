@@ -14,4 +14,33 @@ export default defineConfig({
       '@': resolve(import.meta.dirname, './src'),
     },
   },
+  environments: {
+    client: {
+      build: {
+        rolldownOptions: {
+          output: {
+            codeSplitting: {
+              groups: [
+                {
+                  name: 'react-vendor',
+                  test: /node_modules[\\/](react|react-dom|react-router|scheduler)/,
+                  priority: 20,
+                },
+                {
+                  name: 'icons',
+                  test: /node_modules[\\/]@fortawesome/,
+                  priority: 15,
+                },
+                {
+                  name: 'ui-vendor',
+                  test: /node_modules[\\/]@radix-ui/,
+                  priority: 10,
+                },
+              ],
+            },
+          },
+        },
+      },
+    },
+  },
 });

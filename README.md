@@ -55,9 +55,9 @@ Each variable uses a pipe-delimited (`|`) 3-part format: `<clientId>|<clientSecr
 
 | Variable | Format | Local Callback URL |
 | --- | --- | --- |
-| `Google_OAuth` | `<clientId>\|<clientSecret>\|<redirectUri>` | `http://localhost:5173/oauth-callback/google` |
-| `X_OAuth` | `<clientId>\|<clientSecret>\|<redirectUri>` | `http://localhost:5173/oauth-callback/x` |
-| `Discord_OAuth` | `<clientId>\|<clientSecret>\|<redirectUri>` | `http://localhost:5173/oauth-callback/discord` |
+| `Google_OAuth` | `<clientId>\|<clientSecret>\|<redirectUri>` | `http://localhost:5174/oauth-callback/google` |
+| `X_OAuth` | `<clientId>\|<clientSecret>\|<redirectUri>` | `http://localhost:5174/oauth-callback/x` |
+| `Discord_OAuth` | `<clientId>\|<clientSecret>\|<redirectUri>` | `http://localhost:5174/oauth-callback/discord` |
 
 > Notes:
 > - For X OAuth, make sure your app is attached to a Project with Pay-per-use API access enabled in the X Developer Console.
@@ -75,7 +75,7 @@ Start the development server with:
 pnpm dev
 ```
 
-Your application will be available at [http://localhost:5173](http://localhost:5173).
+Your application will be available at [http://localhost:5174](http://localhost:5174).
 
 ## Production
 
