@@ -15,7 +15,7 @@
 
 - 🔥 Hot Module Replacement (HMR) for rapid development
 - 📦 TypeScript support out of the box
-- 🛠️ ESLint configuration included
+- 🛠️ Oxlint configuration included
 - ⚡ Zero-config deployment to Cloudflare's global network
 - 🎯 API routes with Hono's elegant routing
 - 🔄 Full-stack development setup
