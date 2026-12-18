@@ -12,7 +12,11 @@ export type DiscordProviderOptions = {
 };
 
 export class DiscordProvider implements IOAuthProvider {
-  constructor(private options: DiscordProviderOptions) {}
+  private readonly options: DiscordProviderOptions;
+
+  constructor(options: DiscordProviderOptions) {
+    this.options = options;
+  }
 
   async getAuthorizeUrl(): Promise<string> {
     const parsedOptions = toQueryParams({

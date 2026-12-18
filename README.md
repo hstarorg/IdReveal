@@ -53,13 +53,14 @@ cp .dev.vars.example .dev.vars
 
 Each variable uses a pipe-delimited (`|`) 3-part format: `<clientId>|<clientSecret>|<redirectUri>`:
 
-| Variable | Format | Local Callback URL |
-| --- | --- | --- |
-| `Google_OAuth` | `<clientId>\|<clientSecret>\|<redirectUri>` | `http://localhost:5174/oauth-callback/google` |
-| `X_OAuth` | `<clientId>\|<clientSecret>\|<redirectUri>` | `http://localhost:5174/oauth-callback/x` |
+| Variable        | Format                                      | Local Callback URL                             |
+| --------------- | ------------------------------------------- | ---------------------------------------------- |
+| `Google_OAuth`  | `<clientId>\|<clientSecret>\|<redirectUri>` | `http://localhost:5174/oauth-callback/google`  |
+| `X_OAuth`       | `<clientId>\|<clientSecret>\|<redirectUri>` | `http://localhost:5174/oauth-callback/x`       |
 | `Discord_OAuth` | `<clientId>\|<clientSecret>\|<redirectUri>` | `http://localhost:5174/oauth-callback/discord` |
 
 > Notes:
+>
 > - For X OAuth, make sure your app is attached to a Project with Pay-per-use API access enabled in the X Developer Console.
 > - Telegram login does not require a Worker environment variable.
 

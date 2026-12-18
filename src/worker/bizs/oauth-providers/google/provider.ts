@@ -15,7 +15,11 @@ export type GoogleProviderOptions = {
 };
 
 export class GoogleProvider implements IOAuthProvider {
-  constructor(private readonly options: GoogleProviderOptions) {}
+  private readonly options: GoogleProviderOptions;
+
+  constructor(options: GoogleProviderOptions) {
+    this.options = options;
+  }
 
   async getAuthorizeUrl(): Promise<string> {
     const parsedOptions = toQueryParams({

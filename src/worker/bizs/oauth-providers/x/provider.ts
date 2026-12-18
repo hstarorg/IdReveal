@@ -12,7 +12,11 @@ export type XProviderOptions = {
 };
 
 export class XProvider implements IOAuthProvider {
-  constructor(private options: XProviderOptions) {}
+  private readonly options: XProviderOptions;
+
+  constructor(options: XProviderOptions) {
+    this.options = options;
+  }
 
   async getAuthorizeUrl(): Promise<string> {
     const parsedOptions = toQueryParams({
